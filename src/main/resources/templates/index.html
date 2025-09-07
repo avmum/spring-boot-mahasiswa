@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle='Beranda',
+        content=~{::content},
+        scripts=~{::scripts}
+      )}">
+
+<head>
+</head>
+
+<body>
+
+<th:block th:fragment="content">
+    <div class="text-center p-5 mb-4 bg-light rounded-3 shadow-sm fade-in">
+        <h1 class="display-5 fw-bold text-dark"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Sistem Manajemen Mahasiswa</h1>
+        <p class="fs-4 text-dark">Kelola data mahasiswa dengan mudah dan efisien.</p>
+        <a th:href="@{/mahasiswa}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-list-ul me-1"></i>Lihat Semua Data
+        </a>
+    </div>
+
+    <div class="row g-4 text-center justify-content-center">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-person-plus-fill fs-1 text-success"></i>
+                    <h5 class="card-title mt-3">Tambah Mahasiswa</h5>
+                    <p class="card-text">Daftarkan mahasiswa baru ke dalam sistem.</p>
+                    <a th:href="@{/mahasiswa/create}" class="btn btn-success stretched-link">Mulai Menambah</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-search fs-1 text-info"></i>
+                    <h5 class="card-title mt-3">Cari Mahasiswa</h5>
+                    <p class="card-text">Temukan data spesifik dengan cepat.</p>
+                    <a th:href="@{/mahasiswa}" class="btn btn-info stretched-link">Mulai Mencari</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-bar-chart-line-fill fs-1 text-warning"></i>
+                    <h5 class="card-title mt-3">Statistik</h5>
+                    <p class="card-text">Lihat ringkasan data mahasiswa.</p>
+                    <a th:href="@{/statistik}" class="btn btn-warning stretched-link">Lihat Statistik</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+</th:block>
+
+</body>
+</html>

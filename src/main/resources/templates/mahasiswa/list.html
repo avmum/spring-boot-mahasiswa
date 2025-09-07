@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle='Daftar Mahasiswa',
+        content=~{::content},
+        scripts=~{::scripts}
+      )}">
+
+<body>
+<th:block th:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+      <h1 class="h2 mb-0"><i class="bi bi-people-fill text-primary me-2"></i>Daftar Mahasiswa</h1>
+      <p class="text-muted mb-0">Total <strong th:text="${totalMahasiswa}">0</strong> mahasiswa terdaftar.</p>
+    </div>
+    <a th:href="@{/mahasiswa/create}" class="btn btn-success">
+      <i class="bi bi-plus-circle-fill me-1"></i>Tambah Mahasiswa
+    </a>
+  </div>
+
+  <div class="card mb-4 fade-in">
+    <div class="card-body">
+      <form th:action="@{/mahasiswa}" method="get" class="row g-3 align-items-end">
+        <div class="col-md-8">
+          <label for="keyword" class="form-label">Cari Mahasiswa</label>
+          <input type="text" class="form-control" id="keyword" name="keyword" th:value="${searchKeyword}" placeholder="Masukkan NIM atau Nama...">
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Cari</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card fade-in">
+    <div class="card-body p-0">
+      <div th:if="${#lists.isEmpty(mahasiswaList)}" class="text-center p-5">
+        <i class="bi bi-emoji-frown fs-1 text-muted"></i>
+        <h4 class="mt-3">Data Tidak Ditemukan</h4>
+        <p class="text-muted" th:if="${searchKeyword}">Tidak ada mahasiswa yang cocok dengan kata kunci <strong th:text="${searchKeyword}"></strong>.</p>
+        <p class="text-muted" th:unless="${searchKeyword}">Belum ada data mahasiswa. Silakan tambahkan data baru.</p>
+        <a th:href="@{/mahasiswa/create}" class="btn btn-success mt-2">
+          <i class="bi bi-plus-circle-fill me-1"></i>Tambah Data
+        </a>
+      </div>
+      <div th:unless="${#lists.isEmpty(mahasiswaList)}" class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Jurusan</th>
+            <th>Tgl Lahir</th>
+            <th class="text-end">Aksi</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="m, iter : ${mahasiswaList}">
+            <td th:text="${iter.count}">1</td>
+            <td class="fw-bold" th:text="${m.nim}"></td>
+            <td th:text="${m.nama}"></td>
+            <td><span class="badge bg-info text-dark" th:text="${m.jurusan}"></span></td>
+            <td th:text="${#temporals.format(m.tanggalLahir, 'dd MMM yyyy')}"></td>
+            <td class="text-end">
+              <a th:href="@{'/mahasiswa/edit/' + ${m.nim}}" class="btn btn-sm btn-outline-warning" data-bs-toggle="tooltip" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+              <a th:href="@{'/mahasiswa/detail/' + ${m.nim}}" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" title="Detail"><i class="bi bi-eye-fill"></i></a>
+              <form th:action="@{'/mahasiswa/delete/' + ${m.nim}}" method="post" class="d-inline" onsubmit="return confirmDelete(this.getAttribute('data-nama'), this.getAttribute('data-nim'))" th:data-nama="${m.nama}" th:data-nim="${m.nim}">
+                <button type="submit" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" title="Hapus"><i class="bi bi-trash-fill"></i></button>
+              </form>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+</th:block>
+</body>
+</html>

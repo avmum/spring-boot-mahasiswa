@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle='Statistik',
+        content=~{::content},
+        scripts=~{::scripts}
+      )}">
+
+<head>
+</head>
+
+<body>
+
+<th:block th:fragment="content">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="display-6 fw-bold text-center"><i class="bi bi-bar-chart-line-fill text-warning me-2"></i>Statistik Data Mahasiswa</h2>
+      <p class="lead text-center text-muted">Ringkasan visual dari data mahasiswa yang ada dalam sistem.</p>
+    </div>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 bg-primary text-white shadow-sm">
+        <div class="card-body">
+          <i class="bi bi-person-circle fs-1"></i>
+          <h5 class="card-title mt-3">Total Mahasiswa</h5>
+          <h1 class="display-4 fw-bold" th:text="${totalMahasiswa}">0</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><i class="bi bi-building me-2"></i>Mahasiswa per Jurusan</h5>
+          <div class="chart-container" style="height:300px;">
+            <canvas id="jurusanChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script th:inline="javascript">
+    // Data dari model Thymeleaf
+    const jurusanData = /*[[${jumlahPerJurusan}]]*/ {};
+
+    // Siapkan data untuk chart Jurusan
+    const jurusanLabels = Object.keys(jurusanData);
+    const jurusanCounts = Object.values(jurusanData);
+
+    // Array warna untuk setiap bar
+    const barColors = [
+      '#FF6384', // Merah
+      '#36A2EB', // Biru
+      '#FFCE56', // Kuning
+      '#4BC0C0', // Hijau toska
+      '#9966FF', // Ungu
+      '#FF9F40', // Oranye
+      '#E7E9ED', // Abu-abu
+      '#A3B18A', // Hijau zaitun
+      '#588B8B', // Biru kehijauan
+      '#D8C4B5'  // Coklat
+    ];
+
+    const ctx = document.getElementById('jurusanChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: jurusanLabels,
+        datasets: [{
+          label: 'Jumlah Mahasiswa',
+          data: jurusanCounts,
+          // Menggunakan array warna
+          backgroundColor: barColors.slice(0, jurusanLabels.length).map(color => color + 'b3'), // Menggunakan opasitas 0.7
+          borderColor: barColors.slice(0, jurusanLabels.length),
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          title: {
+            display: true,
+            text: 'Jumlah Mahasiswa per Jurusan'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    });
+  </script>
+</th:block>
+
+</body>
+</html>

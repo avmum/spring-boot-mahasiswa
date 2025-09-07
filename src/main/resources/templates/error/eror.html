@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle=${status} + ' - Terjadi Kesalahan',
+        content=~{::content},
+        scripts=~{}
+      )}">
+
+<body>
+<th:block th:fragment="content">
+  <div class="text-center py-5 fade-in">
+    <h1 class="display-1 fw-bold text-warning" th:text="${status}">Error</h1>
+    <h2 class="mb-3" th:text="${error}">Judul Error</h2>
+    <p class="lead text-muted mb-4" th:text="${message}">
+      Deskripsi mengenai kesalahan yang terjadi.
+    </p>
+    <div class="d-flex justify-content-center gap-2">
+      <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+        <i class="bi bi-arrow-left me-1"></i>Kembali
+      </a>
+      <a th:href="@{/}" class="btn btn-primary btn-lg">
+        <i class="bi bi-house-door-fill me-1"></i>Ke Beranda
+      </a>
+    </div>
+    <div th:if="${path}" class="mt-4 text-muted">
+      <small>Path: <code th:text="${path}"></code></small>
+    </div>
+  </div>
+</th:block>
+</body>
+</html>

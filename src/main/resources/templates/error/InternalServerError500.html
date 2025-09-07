@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle='500 - Kesalahan Server',
+        content=~{::content},
+        scripts=~{}
+      )}">
+
+<body>
+<th:block th:fragment="content">
+    <div class="text-center py-5 fade-in">
+        <h1 class="display-1 fw-bold text-danger">500</h1>
+        <h2 class="mb-3">Terjadi Kesalahan di Server</h2>
+        <p class="lead text-muted mb-4">
+            Kami sedang mengalami masalah teknis. Tim kami telah diberi tahu dan sedang bekerja untuk memperbaikinya.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <button onclick="location.reload()" class="btn btn-warning btn-lg">
+                <i class="bi bi-arrow-clockwise me-1"></i>Coba Lagi
+            </button>
+            <a th:href="@{/}" class="btn btn-primary btn-lg">
+                <i class="bi bi-house-door-fill me-1"></i>Kembali ke Beranda
+            </a>
+        </div>
+        <div th:if="${message}" class="mt-4 text-muted">
+            <small>Pesan error: <code th:text="${message}"></code></small>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

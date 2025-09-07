@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(
+        pageTitle='Detail Mahasiswa - ' + ${mahasiswa.nama},
+        content=~{::content},
+        scripts=~{::scripts}
+      )}">
+
+<body>
+<th:block th:fragment="content">
+  <nav aria-label="breadcrumb" class="mb-4 fade-in">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a th:href="@{/}">Beranda</a></li>
+      <li class="breadcrumb-item"><a th:href="@{/mahasiswa}">Data Mahasiswa</a></li>
+      <li class="breadcrumb-item active" aria-current="page" th:text="${mahasiswa.nama}"></li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-lg-4 mb-4 fade-in">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="avatar-lg mx-auto bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-3"
+               style="width: 100px; height: 100px; font-size: 2.5rem; font-weight: bold;"
+               th:text="${#strings.substring(mahasiswa.nama, 0, 1)}">
+          </div>
+          <h4 class="card-title" th:text="${mahasiswa.nama}">Nama Mahasiswa</h4>
+          <p class="text-muted" th:text="${mahasiswa.nim}">NIM</p>
+          <span class="badge bg-primary fs-6" th:text="${mahasiswa.jurusan}">Jurusan</span>
+        </div>
+      </div>
+      <div class="card mt-3">
+        <div class="card-body">
+          <div class="d-grid gap-2">
+            <a th:href="@{'/mahasiswa/edit/' + ${mahasiswa.nim}}" class="btn btn-warning"><i class="bi bi-pencil-fill me-1"></i>Edit Data</a>
+            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="bi bi-trash-fill me-1"></i>Hapus Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 mb-4 fade-in" style="animation-delay: 0.2s;">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0"><i class="bi bi-person-lines-fill me-2"></i>Informasi Detail</h5>
+        </div>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-4">NIM</dt>
+            <dd class="col-sm-8 fw-bold" th:text="${mahasiswa.nim}"></dd>
+
+            <dt class="col-sm-4">Nama Lengkap</dt>
+            <dd class="col-sm-8" th:text="${mahasiswa.nama}"></dd>
+
+            <dt class="col-sm-4">Jurusan</dt>
+            <dd class="col-sm-8" th:text="${mahasiswa.jurusan}"></dd>
+
+            <dt class="col-sm-4">Tanggal Lahir</dt>
+            <dd class="col-sm-8" th:text="${#temporals.format(mahasiswa.tanggalLahir, 'dd MMMM yyyy', #locale)}"></dd>
+
+            <dt class="col-sm-4">Usia</dt>
+            <dd class="col-sm-8" th:text="${#temporals.year(#temporals.createNow()) - #temporals.year(mahasiswa.tanggalLahir)} + ' tahun'"></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a th:href="@{/mahasiswa}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-circle me-1"></i>Kembali ke Daftar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Apakah Anda yakin ingin menghapus data mahasiswa:</p>
+          <p><strong th:text="${mahasiswa.nama} + ' (' + ${mahasiswa.nim} + ')'"></strong>?</p>
+          <p class="text-danger">Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <form th:action="@{'/mahasiswa/delete/' + ${mahasiswa.nim}}" method="post">
+            <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+</th:block>
+</body>
+</html>
