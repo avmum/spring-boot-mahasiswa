@@ -15,7 +15,7 @@ public class Mahasiswa {
 
     @Id
     @NotBlank(message = "NIM tidak boleh kosong")
-    @Pattern(regexp = "^[0-9]{9}$", message = "NIM harus terdiri dari 10 digit angka")
+    @Pattern(regexp = "^[0-9]{9}$", message = "NIM harus terdiri dari 9 digit angka")
     @Column(name = "nim", length = 9, unique = true)
     private String nim;
 

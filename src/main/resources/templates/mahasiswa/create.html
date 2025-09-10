@@ -23,17 +23,17 @@
                     <form th:action="@{/mahasiswa/create}" th:object="${mahasiswa}" method="post" id="createForm">
                         <div class="mb-3">
                             <label for="nim" class="form-label">NIM</label>
-                            <input type="text" class="form-control" th:field="*{nim}" id="nim" required maxlength="10">
+                            <input type="text" class="form-control" th:field="*{nim}" id="nim" required maxlength="10" th:classappend="${#fields.hasErrors('nim')} ? 'is-invalid' : ''">
                             <div class="invalid-feedback" th:if="${#fields.hasErrors('nim')}" th:errors="*{nim}"></div>
                         </div>
                         <div class="mb-3">
-                            <label for="nama" class="form-label">Nama Lengkap</label>
-                            <input type="text" class="form-control" th:field="*{nama}" id="nama" required>
+                            <label for="nama" class="form-label">Nama</label>
+                            <input type="text" class="form-control" th:field="*{nama}" id="nama" required maxlength="100" th:classappend="${#fields.hasErrors('nama')} ? 'is-invalid' : ''">
                             <div class="invalid-feedback" th:if="${#fields.hasErrors('nama')}" th:errors="*{nama}"></div>
                         </div>
                         <div class="mb-3">
                             <label for="jurusan" class="form-label">Jurusan</label>
-                            <select class="form-select" th:field="*{jurusan}" id="jurusan" required>
+                            <select class="form-select" th:field="*{jurusan}" id="jurusan" required th:classappend="${#fields.hasErrors('jurusan')} ? 'is-invalid' : ''">
                                 <option value="">-- Pilih Jurusan --</option>
                                 <option value="DIV - Statistika">DIV - Statistika</option>
                                 <option value="DIV - Komputasi Statistik">DIV - Komputasi Statistik</option>
@@ -47,7 +47,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="tanggalLahir" class="form-label">Tanggal Lahir</label>
-                            <input type="date" class="form-control" th:field="*{tanggalLahir}" id="tanggalLahir" required>
+                            <input type="date" class="form-control" th:field="*{tanggalLahir}" id="tanggalLahir" required th:classappend="${#fields.hasErrors('tanggalLahir')} ? 'is-invalid' : ''">
                             <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalLahir')}" th:errors="*{tanggalLahir}"></div>
                         </div>
 

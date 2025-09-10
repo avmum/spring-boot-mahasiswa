@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Controller
@@ -98,19 +99,13 @@ public class MahasiswaController {
     // Menampilkan detail mahasiswa
     @GetMapping("/detail/{nim}")
     public String detailMahasiswa(@PathVariable("nim") String nim, Model model) {
-        try {
-            Optional<Mahasiswa> mahasiswa = mahasiswaService.getMahasiswaByNim(nim);
-            if (mahasiswa.isPresent()) {
-                model.addAttribute("mahasiswa", mahasiswa.get());
-                return "mahasiswa/detail";
-            } else {
-                model.addAttribute("errorMessage", "Mahasiswa dengan NIM " + nim + " tidak ditemukan");
-                return "redirect:/mahasiswa";
-            }
-        } catch (Exception e) {
-            model.addAttribute("errorMessage", "Terjadi kesalahan: " + e.getMessage());
-            return "redirect:/mahasiswa";
-        }
+        // Ambil data mahasiswa. Jika tidak ada, lempar exception
+        Mahasiswa mahasiswa = mahasiswaService.getMahasiswaByNim(nim)
+                .orElseThrow(() -> new NoSuchElementException("Mahasiswa dengan NIM " + nim + " tidak ditemukan."));
+
+        // Jika data ditemukan, tambahkan ke model dan tampilkan halaman detail
+        model.addAttribute("mahasiswa", mahasiswa);
+        return "mahasiswa/detail";
     }
 
     // Menampilkan form edit mahasiswa

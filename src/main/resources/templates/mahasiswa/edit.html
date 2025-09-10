@@ -35,8 +35,13 @@
               <label for="jurusan" class="form-label">Jurusan</label>
               <select class="form-select" th:field="*{jurusan}" id="jurusan" required>
                 <option value="">-- Pilih Jurusan --</option>
-                <option value="Teknik Informatika">Teknik Informatika</option>
-                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="DIV - Statistika">DIV - Statistika</option>
+                <option value="DIV - Komputasi Statistik">DIV - Komputasi Statistik</option>
+                <option value="DIV - Sains Data">DIV - Sains Data</option>
+                <option value="DIV - Sistem Informasi">DIV - Sistem Informasi</option>
+                <option value="DIV - Statistika Ekonomi">DIV - Statistika Ekonomi</option>
+                <option value="DIV - Statistika Kependudukan">DIV - Statistika Kependudukan</option>
+                <option value="DIII Statistika">DIII - Statistika</option>
               </select>
               <div class="invalid-feedback" th:if="${#fields.hasErrors('jurusan')}" th:errors="*{jurusan}"></div>
             </div>
